@@ -705,6 +705,7 @@
         }
       };
 
+      if (window.I18N && window.I18N.localizeStartMapMeta) window.I18N.localizeStartMapMeta(window._startMapMeta);
       const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
       setTxt('sm-sub-apprentice', appBadgeTxt);
       setTxt('sm-sub-freeplay', fpBadgeTxt);
@@ -2403,7 +2404,13 @@
       const bodyEl = document.getElementById('auroral-interlude-body');
       const noteEl = document.getElementById('auroral-interlude-note');
 
-      if (isChronicle) {
+      const zhAur = window.I18N && window.I18N.getAuroralInterlude ? window.I18N.getAuroralInterlude(isChronicle) : null;
+      if (zhAur) {
+        badgeEl.innerHTML = zhAur.badge;
+        titleEl.textContent = zhAur.title;
+        bodyEl.innerHTML = zhAur.body;
+        noteEl.innerHTML = zhAur.note;
+      } else if (isChronicle) {
         badgeEl.innerHTML = `<span class="permic-glyph mr-1">𐍐</span> 234 Years After the Finale &bull; True Chronicle`;
         titleEl.textContent = 'THE FLIP OF THE COIN';
         bodyEl.innerHTML = `
@@ -3086,7 +3093,8 @@
         }
       ];
 
-      chapters.forEach(ch => {
+      const displayChapters = (window.I18N && window.I18N.localizeStoryChapters) ? window.I18N.localizeStoryChapters(chapters) : chapters;
+      displayChapters.forEach(ch => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = !ch.unlocked;
@@ -3162,7 +3170,7 @@
 
     function exportSaveToString() {
       const payload = {
-        v: '1.9.14',
+        v: '1.9.15',
         apprentice: apprenticeState,
         runs: {
           yggRun: (yggRun && !yggRun.isTutorialPreview) ? yggRun : null,
@@ -4304,8 +4312,9 @@
 
     function showModeIntroTutorial(mode, onContinue) {
       const isIris = mode === 'iris';
-      const title = isIris ? 'GAZE INTO THE IRIS' : 'BOROUGHS OF YGGDRASIL';
-      const pages = isIris ? [
+      const zhGuide = window.I18N && window.I18N.getFieldGuide ? window.I18N.getFieldGuide(mode) : null;
+      const title = zhGuide ? zhGuide.title : (isIris ? 'GAZE INTO THE IRIS' : 'BOROUGHS OF YGGDRASIL');
+      const pages = zhGuide ? zhGuide.pages : (isIris ? [
         ['THE OBSERVATORY', 'High in the mountains stands Iris Dzongkha, a vast Observatory devoted to studying the mysteries of the universe. Through its great Telescope, you will observe a distant Quasar surrounded by a shifting Mandala. The Sages of Dzongkha believe the Quasar exists not only in the heavens, but also within you. The Sages of Universal University have asked you to investigate. Something is wrong, and the answers may lie within the seven Chakras.'],
         ['THE MANDALA', 'The Mandala contains seven Chakras, each guarded by a Chakra Gate. Between each Gate are two Parīkṣā battle paths. Both opponents are visible before you choose. Select one path to commit to that encounter; you cannot fight both opponents on the same passage. The Duhkha Challenge and enemy Trigram buffs are revealed only after you commit.'],
         ['CHAKRA GATES', 'After each Parīkṣā, choose one Gate decision. Moha restores 1 HP (or grants 100 Starlight at full HP) and binds an Affliction to one card: choose from three card-and-Affliction pairings. Anitya purges one card. Prajñā lets you draft a new card. At Chakras 2, 4 and 6, choose one Insight before making the Gate decision.'],
@@ -4315,7 +4324,7 @@
         ['THE WORLD TREE', 'Yggdrasil rises through many branches, each leading toward the Summit. Your path is not fixed. At each step, choose one of the reachable nodes ahead of you. Follow the connections between nodes carefully. Branches may divide, but they never cross: once you take a branch, you cannot jump across to another. Every choice shapes the challenges and opportunities you encounter on your climb.'],
         ['NODES ON YOUR CLIMB', 'Familiar: choose 1 of 3 randomly offered Familiars. If you prefer to keep your current Familiar, you may instead purge a card from your Run Deck. Battle: face a rival School, draft a Trick and purge a card. Elite Guardian: face a harder encounter for an Ultimate Trick or two Tricks. Rune Forge: choose 1 of 3 runes and engrave an eligible card; each card may hold up to two runes. Mímir’s Well: duplicate a Trick, purge two cards, or draft a Cross-School Trick. Relic Altar: claim a Relic or keep your current one and purge a card. Mini-Boss: face a School Grandmaster. Summit Beast: face one of four major encounters, each with a unique Arena.'],
         ['RUNE FORGE & THE SUMMIT', 'Each Rune Forge offers three unique runes from a pool of five. Choose one, then choose an eligible card in your Run Deck. A card can hold at most two runes. You may go back until the engraving is confirmed. The five runes are Push (ᛟ), Start (ᛏ), Free (ᛃ), Speed (ᛞ) and Ephemeral (ᛜ). Ephemeral creates exactly one copy; the copy inherits the other runes, but not Ephemeral itself. The four Summit Beasts are revealed as you reach them.']
-      ];
+      ]);
       let page = 0;
       let overlay = document.getElementById('mode-intro-tutorial');
       if (!overlay) {
@@ -6651,8 +6660,9 @@
       if (!irisMeditationActive) return;
       const koanEl = document.getElementById('iris-meditation-koan');
       if (!koanEl) return;
+      const koanSrc = (window.I18N && window.I18N.getKoans && window.I18N.getKoans()) || IRIS_KOANS;
       if (irisMeditationQueue.length === 0) {
-        irisMeditationQueue = shuffle([...IRIS_KOANS]);
+        irisMeditationQueue = shuffle([...koanSrc]);
       }
       const line = irisMeditationQueue.shift();
       const words = line.split(' ');
@@ -6690,7 +6700,8 @@
       if (!medEl) return;
       stopIrisMeditation();
       irisMeditationActive = true;
-      irisMeditationQueue = ['True Self has no Form.', ...shuffle(IRIS_KOANS.slice(1))];
+      const koanSrc = (window.I18N && window.I18N.getKoans && window.I18N.getKoans()) || IRIS_KOANS;
+      irisMeditationQueue = [koanSrc[0], ...shuffle(koanSrc.slice(1))];
       medEl.classList.remove('hidden');
       playNextMeditationKoan();
     }
@@ -9472,6 +9483,7 @@
 
     /* ================= TOAST & CHRONICLE ================= */
     function showToast(msg) {
+      if (window.I18N && window.I18N.translateToast) msg = window.I18N.translateToast(msg);
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       toast.className = 'toast bg-obsidian border border-gold text-parchment text-xs px-4 py-2.5 rounded-lg shadow-2xl font-cinzel tracking-wide flex items-center gap-2 mb-2';
@@ -9485,6 +9497,7 @@
     }
 
     function logChronicle(entry, category = 'info') {
+      if (window.I18N && window.I18N.translateLog) entry = window.I18N.translateLog(entry);
       const log = document.getElementById('chronicle-log');
       const el = document.createElement('div');
       el.className = 'p-1.5 rounded bg-obsidian/70 border-l-2 text-[11px] leading-relaxed';
@@ -11952,9 +11965,15 @@
 
     /* ================= DIRECT CLICK-TO-TARGET ENGINE (ZERO POPUP MENUS) ================= */
     function requestBoardTarget(config) {
+      const locCfg = { ...config };
+      if (window.I18N && window.I18N.isZh()) {
+        if (locCfg.prompt) locCfg.prompt = window.I18N.translatePrompt(locCfg.prompt);
+        if (locCfg.skipLabel) locCfg.skipLabel = window.I18N.t(locCfg.skipLabel);
+        if (locCfg.confirmLabel) locCfg.confirmLabel = window.I18N.t(locCfg.confirmLabel);
+      }
       return new Promise(resolve => {
         pendingTarget = {
-          ...config,
+          ...locCfg,
           selectedIndices: new Set(),
           resolve: (val) => {
             pendingTarget = null;

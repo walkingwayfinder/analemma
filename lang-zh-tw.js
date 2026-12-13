@@ -796,6 +796,659 @@
     [/^🔥 Burnout:\s*(\d+)$/, '🔥 過熱：$1']
   ];
 
+  
+  /* ================= PASS 2: BRIEFINGS, ULTIMATE GUIDES, TIPS, PALACES, SHIPS, KOANS, STORY & COMBAT LOGS ================= */
+
+  const ZH_SCHOOL_BRIEFINGS = {
+    perihelion: {
+      identity: '太陽系的重裝強攻手。穩步推進、鎖定紀元石位置，並以無法阻擋的太陽之力壓垮對手。',
+      tips: [
+        '使用「破曉固守」保護領先戰線，讓對手下回合無法推回。',
+        '「烈日當空」計為 2 張清場權重，能加速循環「日核噴發」等主力牌。',
+        '「日蝕」會凍結紀元石位置，直到你清場該戰線——在劣勢線鎖住止血，或搭配「日核噴發」安全推進。'
+      ]
+    },
+    crescent: {
+      identity: '月相的合氣道大師。借力打力、以弱勝強，專門懲罰對手的大推進並將攻勢反彈至相鄰戰線。',
+      tips: [
+        '用「殘月相位」與「潮起潮落」設下陷阱，讓對手不敢輕易在關鍵線出大牌。',
+        '「暗潮回湧」與「血月逆轉」在大幅落後時威力驚人，別怕暫時讓出一條戰線。',
+        '「大潮」可透過拉回 1 格換取相鄰戰線最高推進 4，靈活轉線制勝。'
+      ]
+    },
+    luminary: {
+      identity: '星象的陣列構築師。在相鄰戰線的同一列排布卡牌構築星座，觸發連鎖推進增幅。',
+      tips: [
+        '留意每條戰線的「列數（R1、R2、R3）」，將「視差」、「星界共鳴」與「銀河赤道」對齊同列。',
+        '「雙星」一次佔據兩條相鄰戰線的同一列，是最穩定的星座起手。',
+        '「朔望連珠」會在其他戰線放置幻滅星辰——先對齊列數再施放，爆發力翻倍！'
+      ]
+    },
+    bolide: {
+      identity: '火流星的狂暴爆發流。開局自帶 3 點熱能，消耗熱能強化出牌並透過「燒蝕」補充火力。',
+      tips: [
+        '使用右側熱能計的 − / + 調整每張牌額外花費的熱能（每張上限 +2 推進）。',
+        '「摩擦閃焰」與「終端速度」在手牌 ≤ 3 張時獲得強化，與燒蝕棄牌完美契合。',
+        '保留至少 3 點熱能以點燃奧義「滅絕事件」，一次耗盡所有熱能打出雙倍推進！'
+      ]
+    },
+    nimbus: {
+      identity: '雷雲的風暴積蓄者。在戰線內不斷堆疊風暴值（☁），最終引爆毀天滅地的雷暴。',
+      tips: [
+        '基礎牌提供 +1☁，「積雲膨脹」與「高壓氣團」能迅速拉高單線風暴值。',
+        '「高壓氣團」提高我方清場門檻，讓你有更長的時間累積「雷鳴電閃」與「超級雷暴胞」。',
+        '「風切變」與「超級雷暴胞」會計入對手的鎖定牌，對手堆越多你轟得越痛。'
+      ]
+    },
+    entropy: {
+      identity: '虛空的規則破壞者。扭曲雙方清場門檻，困死對手牌庫資源同時加速自身循環。',
+      tips: [
+        '用「時間膨脹」與「事件視界」拉高對手清場門檻，迫使對手主力牌卡死在場上。',
+        '「奇異點」與「量子穿隧」可加速我方清場，頻繁觸發「偽真空」的清場推進。',
+        '「虛無之境」移除對手清場門檻後，再用「量子穿隧」主動自我清場引爆 +4 推進。'
+      ]
+    },
+    umbra: {
+      identity: '暗影的詭譎戰術家。以地雷封鎖軌道、以隱藏蜃景懲罰對手，並互換紀元石打亂節奏。',
+      tips: [
+        '「峽谷地雷」會留在紀元石原本的位置，對手只要推過該格就會觸發 +2 反擊。',
+        '「荒漠蜃景」對對手完全隱藏，用來保護重要戰線或作為「本影崩塌」的燃料。',
+        '「流沙移位」與「商隊誘敵」能將對手辛苦推進的戰線瞬間換成你的優勢！'
+      ]
+    },
+    horology: {
+      identity: '時間的精密鐘錶匠。透過手牌蓄力與被動增幅累積後勁，並能靜音戰線或倒轉對手行動。',
+      tips: [
+        '將「鐘擺滴答」留在手牌中，能讓你所有基礎推進 1 變成推進 2（兩張可疊加至推進 3）。',
+        '「水鐘滴漏」與「精密發條」每回合結束自動 +1 推進，搭配「等時脈衝」加速充能。',
+        '「擒縱靜音」可關閉對手麻煩的戰線被動，而「時間倒轉」能直接撤銷對手的強力推進。'
+      ]
+    },
+    apsis: {
+      identity: '軌道的星體操縱者。讓「近拱點」在戰線間循環繞行，觸發「拉格朗日點」連鎖推進。',
+      tips: [
+        '儘早打出「近拱點」與「拉格朗日點」，每回合開始都會自動繞行並觸發額外推進。',
+        '「洛希極限」可將對手鎖定牌推入相鄰戰線，替「橢圓彈弓」堆高目標張數或破壞對手陣型。',
+        '「軌道加速器」與奧義「宏偉天體儀」能一次推動所有軌道牌跨越邊界連續轟炸。'
+      ]
+    },
+    pernicious: {
+      identity: '深淵的瘋狂祭司。立下瘋狂圖騰，將每一次拉回與失地轉化為永久「躁動」加成。',
+      tips: [
+        '儘早在戰線立下「瘋狂圖騰」與「深淵神像」——同戰線多個圖騰會疊加獲得的瘋狂值。',
+        '右側聖物箱會在 2 / 5 / 9 / 14 瘋狂時解鎖永久 +1 / +2 / +3 / +4 躁動。',
+        '「神祇玩物」先在所有圖騰線拉回 1 衝高躁動，再於目標線打出 3 +（2×躁動）的致命一擊！'
+      ]
+    },
+    insignia: {
+      identity: '追隨比布的犬靈學派！以骨頭（⊶）引導不可控的獵犬，並用尿記（⊛）削弱對手。',
+      tips: [
+        '每回合開始比布會優先衝向有骨頭（⊶）的戰線，吃掉骨頭並擲出 -1 到 +3 的混沌結果。',
+        '用「天降……美味？」與「守護枕頭」精準佈置骨頭，再用「與小小狗」與「米穆鱷犬」鋪設尿記（⊛）。',
+        '「超級米克暴衝！」讓比布連衝三條戰線，在關鍵時刻製造全場大逆轉！'
+      ]
+    },
+    cadence: {
+      identity: '和聲的作曲大師。每張牌都會奏出音符（♪、♩、𝅝），依序譜出旋律啟動全場光環。',
+      tips: [
+        '基礎牌也會奏出音符：推進 1 = ♪、推進 2 = ♩、推進 3 = 𝅝。',
+        '善用三音過門（1 回合）銜接節奏，並鎖定右側旋律欄亮的配方湊出四音光環（3 回合）。',
+        '「裝飾音」可延長所有生效光環 +1 回合，「宏偉交響曲」更可一次點亮全部三種光環！'
+      ]
+    }
+  };
+
+  const ZH_ULTIMATE_GUIDES = {
+    perihelion: {
+      name: '日蝕',
+      setup: '紀元石位於 -4（對手領先）。你打出「日蝕」鎖定該石，青金色光環籠罩戰線。',
+      trigger: '對手在上方打出基礎推進 3 —— 紀元石在原地劇烈震動，彈出「已阻擋」屏障。',
+      payoff: '你接著打出勢不可擋的「日核噴發（P3）」，在對手仍被封鎖時安全將紀元石推回 -1。',
+      setupChip: '日蝕於 -4 鎖定紀元石',
+      cardTag: '對手基礎 P3 → 已阻擋！',
+      payoffBadge: '日核噴發 P3 → 安全推回 -1！'
+    },
+    crescent: {
+      name: '血月逆轉',
+      setup: '對手已將紀元石一路推進至你這側的 -4 危機位置。',
+      trigger: '「血月逆轉」縱向切裂整條戰線。',
+      payoff: '紀元石以 0 為軸瞬間鏡像反轉，從 -4 直接躍升至對手門前的 +4！',
+      setupChip: '紀元石位於 -4（我方半場）',
+      cardTag: '血月逆轉 • 鏡像',
+      payoffBadge: '鏡像反轉：-4 → +4！'
+    },
+    luminary: {
+      name: '朔望連珠',
+      setup: '示範 1（對齊）：三條戰線 R1 皆有基礎牌。示範 2（錯位）：僅中央戰線 R1 有牌。',
+      trigger: '「朔望連珠」落於左線，並在中線與右線生成幻滅星辰——唯有同列才會點亮星光連線！',
+      payoff: '三線 R2 對齊時觸發巨量增幅；列數錯位時推進幅度大幅降低。',
+      setupChip: '對齊 R1 vs. 錯位中線',
+      cardTag: '朔望連珠 • 同列星辰',
+      payoffBadge: '同列爆發 vs. 錯位減弱！'
+    },
+    bolide: {
+      name: '滅絕事件',
+      setup: '你已透過「燒蝕湧動 / 動能爆發」累積 4 點熱能。',
+      trigger: '「滅絕事件」一次耗盡全部 4 點熱能（4 × 2 = +8 推進）。',
+      payoff: '一舉轟碎聖域（+6），並在相鄰戰線免費留下一個「隕石坑」。',
+      setupChip: '☄ 儲存 4 點熱能',
+      cardTag: '滅絕事件 • 4×2 = +8',
+      payoffBadge: '攻破（+6）+ 免費隕石坑！'
+    },
+    nimbus: {
+      name: '超級雷暴胞',
+      setup: '你已在此累積 5 點風暴，同時對手鎖定了 3 張牌。',
+      trigger: '「超級雷暴胞」劈下翠綠閃電（5 風暴 + 3 對手牌 = +8 推進）。',
+      payoff: '將紀元石從 -2 一口氣轟穿至 +6 奪下戰線！',
+      setupChip: '☁ 5 風暴 + 3 張對手牌',
+      cardTag: '超級雷暴胞 • 5 + 3 = +8',
+      payoffBadge: '超級雷暴：-2 → +6！'
+    },
+    entropy: {
+      name: '虛無之境',
+      setup: '「虛無之境」鎖定於我方（對手清場門檻變為 ∞），在對手側困住 6 張基礎牌。',
+      trigger: '「量子穿隧」打出並主動觸發我方清場，引爆「虛無之境」。',
+      payoff: '「虛無之境」造成 +4 推進，並迫使對手整疊 6 張牌瞬間清場。',
+      setupChip: '困住 6 張基礎牌（∞）',
+      cardTag: '量子穿隧 → 清場虛無之境',
+      payoffBadge: '+4 推進 + 強制對手清場！'
+    },
+    umbra: {
+      name: '本影崩塌',
+      setup: '場上設有 1 顆可見的「峽谷地雷」與 2 個隱藏的「荒漠蜃景」。',
+      trigger: '「本影崩塌」將兩座蜃景揭露轉化為地雷，並同時引爆全部 3 顆地雷。',
+      payoff: '基礎 2 +（3 × 2）= +8 推進席捲戰線！',
+      setupChip: '1 地雷 + 2 隱藏蜃景',
+      cardTag: '本影崩塌 • 3 顆地雷',
+      payoffBadge: '2 + (3×2) = +8 推進！'
+    },
+    horology: {
+      name: '時間倒轉',
+      setup: '對手剛打出「日核噴發（P3）」，將紀元石從 +1 推至 -2。',
+      trigger: '「時間倒轉」將時計指針逆向撥回。',
+      payoff: '撤銷對手出牌（-2 → +1）並疊加我方 +1 推進（+2），單回合逆轉 4 格！',
+      setupChip: '對手日核噴發（+1 → -2）',
+      cardTag: '時間倒轉 • 撤銷 + P1',
+      payoffBadge: '時間倒轉（-2 → +2 • 逆轉 4 格）！'
+    },
+    apsis: {
+      name: '宏偉天體儀',
+      setup: '場上有 2 張「近拱點」軌道牌與 1 個鎖定的「拉格朗日點」。',
+      trigger: '「宏偉天體儀」令所有軌道牌連續向右繞行 +3 條戰線（邊緣自動繞回）。',
+      payoff: '連鎖觸發多次軌道推進，並在經過時再次啟動拉格朗日點！',
+      setupChip: '2× 近拱點 + 拉格朗日點',
+      cardTag: '宏偉天體儀 • +3 軌道推進',
+      payoffBadge: '邊緣繞行 + 拉格朗日連鎖！'
+    },
+    pernicious: {
+      name: '神祇玩物',
+      setup: '場上錨定 2 座「瘋狂圖騰」，且目前擁有 +3 躁動。',
+      trigger: '「神祇玩物」先在每條圖騰線各拉回 1（+2 瘋狂 → 升至 +4 躁動）。',
+      payoff: '在目標戰線釋放 3 +（2 × 4）= +11 毀滅性推進！',
+      setupChip: '2 座圖騰 • 3 → 4 躁動',
+      cardTag: '神祇玩物 • 拉回爆發',
+      payoffBadge: '3 + (2×4) = +11 推進！'
+    },
+    cadence: {
+      name: '宏偉交響曲',
+      setup: '旋律欄為空或尚未湊滿 [ ♪ — — — ]。',
+      trigger: '「宏偉交響曲」奏出 ♪ ♩ 𝅝（推進 2）。',
+      payoff: '同時點燃全部 3 種光環（手牌 +2、我方推進 +1、對手推進 -1）持續 2 回合！',
+      setupChip: '旋律欄 [ ♪ — — — ]',
+      cardTag: '宏偉交響曲 • ♪ ♩ 𝅝',
+      payoffBadge: '三光環齊鳴！'
+    },
+    insignia: {
+      name: '超級米克暴衝！',
+      setup: '在進行中戰線放下骨頭（⊶）引導比布路線。',
+      trigger: '「超級米克暴衝！」讓比布連續衝過 3 條戰線（推進 2）。',
+      payoff: '吃掉沿途骨頭（⊶）、觸發 3 次 -1 到 +3 擲骰，並在終點留下尿記（⊛）！',
+      setupChip: '戰線已放置骨頭（⊶）',
+      cardTag: '超級米克暴衝 • 3× 衝刺',
+      payoffBadge: '3 次擲骰 + 尿記（⊛）！'
+    }
+  };
+
+  const ZH_SIDEBAR_BRIEFINGS = {
+    bolide: {
+      badge: '☄ 右側欄 • 熱能野火計',
+      title: '熱能計量表與消耗步進器',
+      desc: '於戰線旁即時顯示熱能（開局 3 點）與過熱值。使用計量表上的 <b>− / + 按鈕</b>，每張牌最多花費 <b>2 點熱能</b>（每點 <b>+1 推進</b>），或保留 <b>3+ 熱能</b>點燃<b>滅絕事件</b>。'
+    },
+    pernicious: {
+      badge: '𓂍 右側欄 • 骷髏聖物箱',
+      title: '躁動聖物箱（2 / 5 / 9 / 14）',
+      desc: '從圖騰獲得瘋狂時四格液槽會逐步注滿——於 <b>2 / 5 / 9 / 14 瘋狂</b>解鎖永久 <b>+1 / +2 / +3 / +4 躁動</b>，強化所有躁動秘術。'
+    },
+    cadence: {
+      badge: '♫ 戰線側欄 • 旋律譜曲台',
+      title: '旋律欄、三音過門與四音光環',
+      desc: '顯示最近 <b>4 個音符序列</b>、生效光環倒數、<b>三音過門（1 回合）</b>與<b>四音旋律（3 回合）</b>。接近完成時配方會發光提示。'
+    }
+  };
+
+  const ZH_FIRST_ENCOUNTER_TIPS = {
+    celestial: {
+      badge: '初次遭遇 • 最終頂點',
+      title: '靜滯囚牢',
+      body: `<p><b>漸變戰線：</b>奪取門檻由外向內遞增（<span class="font-mono text-white">±5 • ±6 • ±7 • ±6 • ±5</span>）。</p>
+             <p><b>倒數晶塔：</b>天界主宰會埋設每回合倒數的晶塔，歸 0 時引爆並造成 <b>推進 2 + 焚毀 1 張</b>我方該線鎖定牌。</p>
+             <p><b>以清場破壞：</b>清場我方在晶塔線的卡牌即可粉碎晶塔，獲得免費的<b>碎裂核心</b>（免費行動：推進 1 + 從焚毀堆取回 1 張牌）。</p>`
+    },
+    quasar: {
+      badge: '初次遭遇 • 原初裂隙',
+      title: '類星體',
+      body: `<p><b>雜訊 / 熔渣 / 拖曳：</b>類星體會將焚毀負面牌洗入你的牌庫。打出 1 張<b>雜訊</b>可一次焚毀手中所有雜訊；<b>熔渣</b>回合結束自動焚毀；<b>拖曳</b>會朝你拉回 1 格。</p>
+             <p><b>訊號標記：</b>每當你抽到雜訊池卡牌，場上所有訊號標記皆會引爆對你造成 <b>推進 2</b>。</p>
+             <p><b>輻射波：</b>善用洗入牌庫的 <b>β / γ / δ 射線波</b>來清除雜訊、摧毀訊號標記並安全濾牌。</p>`
+    },
+    summit_the_fields: {
+      badge: '初次遭遇 • 巔峰競技場',
+      title: '原野（德瓦林）',
+      body: `<p><b>7 條戰線、±5 奪取、先奪 4 條者勝：</b>第 4 戰線為中央戰線。</p>
+             <p><b>提防鏡像飛躍：</b>德瓦林會跨越對稱戰線（1↔7、2↔6、3↔5），且每奪下一條戰線都會引爆場上的蛻角。</p>`
+    },
+    summit_the_seas: {
+      badge: '初次遭遇 • 巔峰競技場',
+      title: '深海（尼德霍格）',
+      body: `<p><b>潮汐流轉：</b>雙方皆不可連續兩回合在同一條戰線出牌。</p>
+             <p><b>封鎖懲罰：</b>尼德霍格的秘術對你目前被封鎖的戰線擁有額外推進——請在多條戰線輪流施壓。</p>`
+    },
+    summit_the_forests: {
+      badge: '初次遭遇 • 巔峰競技場',
+      title: '森林（拉塔托斯克）',
+      body: `<p><b>密林壓迫：</b>雙方手牌上限減少 1，且各自牌庫洗入 3 張焚毀<b>橡果</b>牌（推進 1、抽 3、棄 3）。</p>
+             <p><b>棄牌循環：</b>注意棄牌堆張數——拉塔托斯克會依棄牌數強化，並懲罰你打出橡果。</p>`
+    },
+    summit_the_skies: {
+      badge: '初次遭遇 • 巔峰競技場',
+      title: '天穹（維德佛爾尼爾）',
+      body: `<p><b>高空對決（±8）：</b>每條戰線需達到 ±8 才能奪取。</p>
+             <p><b>羽毛系統：</b>每次清場都會獲得 1 根持久<b>羽毛</b>，可透過手牌欄按鈕花費為任意牌提供 <b>+1 推進</b>！</p>`
+    },
+    school_cadence: {
+      badge: '初次上陣 • 律動學派',
+      title: '伊達爾戈的旋律',
+      body: `<p><b>音樂音符：</b>基礎牌（P1=♪、P2=♩、P3=𝅝）與秘術都會將音符寫入側欄的<b>四音旋律欄</b>。</p>
+             <p><b>三回合光環：</b>湊齊配方即可啟動<b>維吉爾詠嘆調</b>（+2 手牌）、<b>但丁號角</b>（+1 推進）或<b>賦格與哀歌</b>（對手 -1 推進）。</p>`
+    },
+    school_insignia: {
+      badge: '初次上陣 • 徽章學派',
+      title: '追隨比布',
+      body: `<p><b>混沌獵犬（-1 至 +3）：</b>每回合開始比布會衝進放有<b>骨頭（⊶）</b>的戰線（否則隨機），並擲出 <b>-1（拉回 1）、0 或 +1/+2/+3 推進</b>！</p>
+             <p><b>骨頭與尿記（⊛）：</b>丟骨頭引導比布，並留下尿記（⊛）使對手於該線出牌 -1 推進直到清場。</p>`
+    }
+  };
+
+  const ZH_MIND_PALACES = {
+    mp_perihelion:       { name: '太陽日冕',     element: '太陽',   desc: '升騰的金色太陽閃焰與溫暖脈動的日冕光輝。' },
+    mp_crescent:         { name: '月影潮池',     element: '月相',   desc: '銀青色潮汐薄霧與閃爍的新月弧光。' },
+    mp_luminary:         { name: '星辰晶格',     element: '星象',   desc: '紫羅蘭星點與交織變幻的星座光束。' },
+    mp_bolide:           { name: '流星熔爐',     element: '隕星',   desc: '劃破夜空的赤紅流星與升騰的火山餘燼。' },
+    mp_nimbus:           { name: '翠嵐風暴',     element: '雲嵐',   desc: '翻湧的翡翠雷雲與遠方隱隱閃爍的電光。' },
+    mp_entropy:          { name: '黃金虛空',     element: '虛空',   desc: '金色星塵緩緩旋入中央虛空之環。' },
+    mp_umbra:            { name: '玫瑰蜃景',     element: '暗影',   desc: '巨型半蝕玫瑰烈日下的暗紫沙丘；每奪一線陰影更深，本影崩塌時沙脊升起玫瑰金餘燼。' },
+    mp_horology:         { name: '銀白時計',     element: '時間',   desc: '半透明銀色齒輪環緩緩轉動，伴隨規律擺動的鐘擺光弧。' },
+    mp_apsis:            { name: '撒馬爾罕天體儀', element: '軌道', desc: '同心鋼灰軌道與平穩滑行的星體模型。' },
+    mp_pernicious:       { name: '沉淵聖堂',     element: '深淵',   desc: '幽暗殿堂中燃起一簇詭異綠火，暗影守望者自深處凝視。' },
+    mp_insignia:         { name: '比布的秘密基地', element: '犬靈', desc: '橘金與暮紫聚光燈掃過四處漫步的狗腳印，暴衝時漫天飛舞星星與骨頭！' },
+    mp_cadence:          { name: '律動音樂廳',   element: '和聲',   desc: '中央節拍器隨青、洋紅、金黃三色聲波擺動，於宏偉交響曲時齊聲共鳴。' },
+    mp_architects_study: { name: '建築師書房',   element: '秘傳極致', desc: '高聳書架、搖曳燈籠、墨綠絲絨椅與拖曳詩句飛舞的典籍；施放奧義時鐘鳴四起。' }
+  };
+
+  const ZH_SHIP_SKINS = {
+    astrolabe_skiff:  { name: '星盤輕舟',   tag: '預設星艦',     desc: '經典黃銅與青金石打造的絲路觀象台輕舟。' },
+    solar_clipper:    { name: '太陽飛剪艦', tag: '近日 • 太陽',  desc: '張開雙金琥珀光帆的太陽巡洋艦。' },
+    crescent_cutter:  { name: '新月快艇',   tag: '新月 • 月相',  desc: '流線型青藍雙翼月光截擊艇。' },
+    stellar_prism:    { name: '星辰稜鏡號', tag: '星辰 • 星象',  desc: '鑲嵌發光星座節點的多面紫晶星艦。' },
+    meteor_lance:     { name: '流星長槍號', tag: '火流星 • 隕星', desc: '拖曳熾熱火山尾焰的赤紅箭鏃突擊艦。' },
+    tempest_schooner: { name: '風暴帆船',   tag: '雷雲 • 雲嵐',  desc: '駕馭翠綠閃電氣流的雙體風帆艦。' },
+    void_sloop:       { name: '虛空單桅艦', tag: '熵寂 • 虛空',  desc: '懸浮於斷裂金色事件視界環中的暗影船體。' },
+    mirage_dhow:      { name: '蜃景三角帆', tag: '本影 • 暗影',  desc: '來自佩特拉的玫瑰影帆流線輕艇。' },
+    chronos_frigate:  { name: '時計護衛艦', tag: '時計 • 時間',  desc: '配備星盤穩定翼的銀白齒輪戰艦。' },
+    samarkand_orrery: { name: '撒馬爾罕儀艦', tag: '拱點 • 軌道', desc: '由滑行鋼鐵衛星環繞的圓環軌道艦。' },
+    singularity_ark:  { name: '奇點方舟',   tag: '類星體 • 裂隙', desc: '黑曜石與靛藍事件視界光環打造的方舟。' },
+    dog_house_ship:   { name: '星空狗屋號', tag: '徽章 • 犬靈',  desc: '配備雙推進器與鍍金骨頭徽章的溫馨星際犬舍！' },
+    harmonic_vessel:  { name: '和聲琴舟',   tag: '律動 • 和聲',  desc: '在星海留下發光音符尾跡的洋紅豎琴星艦。' },
+    architects_barge: { name: '建築師飛毯', tag: '秘傳極致星艦', desc: '承載搖曳燭火的華麗飛毯，在星網間拖曳發光的暮色詩行。' }
+  };
+
+  const ZH_KOANS = [
+    '真我 無形 。',
+    '並無 過去 。 何來 悔恨 ？',
+    '並無 未來 。 何來 希冀 ？',
+    '萬物 未動 。 何謂 歲月 ？',
+    '一切 皆在 當下 。 何須 等待 ？',
+    '並無 時鐘 。 何來 遲暮 ？',
+    '未曾 誕生 。 何謂 歷史 ？',
+    '你 從未 離開 。 何須 歸來 ？',
+    '並無 明日 。 何必 籌謀 ？',
+    '江河 靜止 。 何謂 奔流 ？',
+    '並無 昨日 。 何須 寬恕 ？',
+    '你 早己 在彼 。 何謂 旅程 ？',
+    '萬物 不終 。 何來 道別 ？',
+    '並無 開端 。 何謂 起源 ？',
+    '唯此 一息 存在 。 何謂 一生 ？',
+    '萬象 未改 。 何謂 季節 ？',
+    '無須 倉促 。 何來 急迫 ？',
+    '你 從未 老去 。 鏡中 為何 ？',
+    '並無 距離 。 何來 思念 ？',
+    '未曾 失去 。 何來 懷舊 ？',
+    '時間 不曾 流逝 。 何謂 消逝 ？'
+  ];
+
+  const ZH_FIELD_GUIDES = {
+    iris: {
+      title: '凝視虹膜',
+      pages: [
+        ['觀象台', '群山之巔矗立著「虹膜宗堡」，一座專注於凝視宇宙奧秘的宏偉觀象台。透過其巨大的天文望遠鏡，你將窺見被流轉曼荼羅環繞的遙遠類星體。宗堡的賢者們深信，類星體不只存在於天穹，也存在於你的內心。宇宙學院的賢者委派你前來調查——某種異變正在發生，而答案或許藏於七大脈輪之中。'],
+        ['曼荼羅星圖', '曼荼羅由七大脈輪構成，每個脈輪皆由一座脈輪之門守護。每兩座門之間設有兩條「試煉（Parīkṣā）」戰鬥路徑。選擇前即可預覽兩位對手；一旦踏入其中一條路徑便無法回頭再戰另一位。苦諦試煉（Duhkha）與敵方八卦增益將於選定後揭曉。'],
+        ['脈輪之門', '每次試煉獲勝後，須於脈輪之門做出一項抉擇：「癡（Moha）」回復 1 點船體生命（滿血改得 100 星光），但須從三組卡牌與煩惱配對中擇一綁定；「無常（Anitya）」永久淨化移除 1 張牌；「般若（Prajñā）」可輪抽 1 張新牌。於第 2、4、6 脈輪前，還會先獲得一次「八卦洞見」選擇。'],
+        ['最終航道', '抵達第七座脈輪之門時，將浮現第四條道路：「出離（Naiṣkramya 𑨘）」。選擇它即可在面對類星體前主動撤離，將一半貨艙星光永久入庫（不會產生遺失貨艙）並展開新航程。若選擇繼續前進，則將直面門衛與曼荼羅核心的類星體。']
+      ]
+    },
+    yggdrasil: {
+      title: '世界樹之境',
+      pages: [
+        ['遺失典籍', '世界樹的樹根深處靜靜躺著一本被遺忘的古籍，記載著各學派失落已久的秘傳。攀登開始前，遺失典籍會為你所選的學派提供兩張「至高（Supreme）」階級的秘密秘術——位階介於強階與奧義之間。你只能帶走其中一張，另一張將在本趟攀登中永久消逝。'],
+        ['世界樹分支', '世界樹由眾多枝幹向上延伸至樹冠巔峰。你的路線並非固定，每一步皆可選擇前方相連的節點。枝幹會分岔但永不交叉：一旦踏上某條支脈，便無法橫越跳往另一支脈。每個抉擇都將塑造你接下來的遭遇與機緣。'],
+        ['攀登節點', '使魔：從 3 位隨機使魔擇一結盟，或保留現有使魔並淨化 1 張牌。戰鬥：擊敗對手學派後輪抽 1 張秘術並淨化 1 張牌。菁英守衛：更強的敵人，勝利可擇一獲得奧義或兩張秘術。符文鍛造所：從 3 枚符文擇一銘刻（每張牌上限 2 枚）。密米爾之泉：複製秘術、淨化 2 張牌或領取世界樹專屬卡。遺物祭壇：領取新遺物或保留並淨化 1 張牌。小首領與四大巔峰巨獸各自坐鎮獨特的競技場。'],
+        ['符文鍛造與巔峰', '每座符文鍛造所會從五枚符文中隨機提供三枚：推進（ᛟ +1 基礎推進）、啟始（ᛏ 起手必抽）、自由（ᛃ 免費基礎牌）、迅捷（ᛞ 清場回牌庫）與幻滅（ᛜ 打出生成臨時複製）。確認銘刻前隨時可返回重選符文。四大巔峰巨獸將在你攀抵各層頂端時現身。']
+      ]
+    }
+  };
+
+  const ZH_STORY_DOM = {
+    'story-interlude-act1': {
+      badge: '第一幕完成 • 宗師加冕',
+      title: '宇宙時鐘的裂痕',
+      body: `<p>擊敗<b>撒馬爾罕的札伊娜布</b>與<b>拱點學派</b>後，八道門檻試煉盡數臣服於你腳下，你正式加冕為<b class="text-goldlight not-italic font-cinzel text-sm">宗師</b>。</p>
+             <p>然而慶典餘韻未歇，<b>賢者們</b>便察覺到一絲異變——<b>宇宙時鐘</b>的運轉出現了令人不安的錯位。他們立刻派遣你前往<b class="text-irisgold not-italic font-cinzel text-sm">觀象台</b>查明真相。</p>`,
+      unlock: `<b class="text-irisgold font-cinzel"><span class="soyombo-glyph mr-1">𑩄</span> 第二幕解鎖：</b><b>虹膜宗堡</b>現已於星圖開啟！`,
+      btns: { 'btn-act1-to-observatory': '<span class="soyombo-glyph mr-1">𑩄</span> 前往觀象台 &rarr;', 'btn-act1-apsis-briefing': '☊ 查看拱點學派總覽與示範戰', 'btn-act1-start-screen': '返回主選單' }
+    },
+    'story-interlude-act2': {
+      badge: '第二幕完成 • 類星體隕落',
+      title: '裂隙彼端的古根',
+      body: `<p>即使<b class="text-quasar not-italic font-cinzel text-sm">類星體</b>在<b>曼荼羅</b>核心崩塌，奇點卻未閉合反而撕裂得更寬——宇宙時鐘依舊失衡。</p>
+             <p><b>觀象台</b>的古老秘術師透過裂縫凝望彼端，赫然看見遠超此界的參天巨枝。真正的擾動正盤踞於<b class="text-saffron not-italic font-cinzel text-sm">世界樹</b>之巔。</p>`,
+      btns: { 'btn-act2-to-yggdrasil': 'ᛉ 攀登世界樹之境 &rarr;', 'btn-act2-start-screen': '返回主選單' }
+    },
+    'story-interlude-act3': {
+      badge: '第三幕完成 • 征服世界樹冠',
+      title: '靜滯囚牢在前',
+      body: `<p>隨著<b class="text-saffron not-italic font-cinzel text-sm">維德佛爾尼爾</b>在<b>世界樹</b>最高枝頭伏首，四大巔峰巨獸盡皆向你俯首稱臣。</p>
+             <p>就在此刻，天穹驟然碎裂成刺眼的純白靜滯。越過樹冠雲海，矗立著<b class="text-white not-italic font-cinzel text-sm">靜滯囚牢</b>——擾亂宇宙時鐘的真正幕後主使<b class="text-white not-italic font-cinzel text-sm">❂ 天界主宰</b>正靜候於此。</p>`,
+      unlock: `<b class="text-white font-cinzel">❂ 第四幕解鎖：</b><b>天界主宰</b>現已於星圖現身！`,
+      btns: { 'btn-act3-to-celestial': '❂ 直面天界主宰 &rarr;', 'btn-act3-start-screen': '返回主選單' }
+    },
+    'story-epilogue-act4': {
+      badge: '第四幕完成 • 戰役終章',
+      title: '宇宙時鐘重歸正軌',
+      body: `<p>靜滯消散，<b>宇宙時鐘</b>在所有領域——從<b>宇宙學院</b>、<b>觀象台</b>到<b>世界樹冠</b>——轟然重歸正軌。你獲封為<b class="text-goldlight not-italic font-cinzel text-sm">♛ 日行跡君主</b>。</p>`,
+      unlock: `<div><b class="text-saffron font-cinzel">♛ 君主解鎖獎勵：</b></div><div>璀璨<b>皇冠</b>現已加冕於主選單，且全部 <b>6 位可遊玩首領</b>（<i>類星體、德瓦林、尼德霍格、拉塔托斯克、維德佛爾尼爾、天界主宰</i>）皆已在自由對戰解鎖！</div>`,
+      btns: { 'btn-act4-to-freeplay': '♛ 進入自由對戰（扮演任意首領） &rarr;', 'btn-act4-start-screen': '返回主選單' }
+    }
+  };
+
+  function getAuroralInterludeZh(isChronicle) {
+    if (isChronicle) {
+      return {
+        badge: `<span class="permic-glyph mr-1">𐍐</span> 終戰 234 年後 &bull; 真實編年史`,
+        title: '硬幣的翻面',
+        body: `
+          <p>當<b class="text-white not-italic font-cinzel text-sm">天界主宰</b>隕落，宇宙時鐘重歸正軌——隨之而來的是一段和平紀元。</p>
+          <p>然而和平只是硬幣的一面。歷經 <b class="text-rose-200 not-italic font-cinzel text-sm">234 年</b>後，硬幣翻轉了。</p>
+          <p>如今，三大魔法中樞爭奪霸權。<b class="text-sky-300 not-italic font-cinzel text-sm">宇宙學院</b>承襲當年討伐天界主宰之宗師遺志，崇尚秩序、精準與結構；<b class="text-rose-300 not-italic font-cinzel text-sm">尋路者</b>自虹膜宗堡群峰走下塵世傳道引路，順應自然——講究流動、引導與和諧；而<b class="text-emerald-300 not-italic font-cinzel text-sm">世界樹枝境</b>的攀登者們在守護者留下的巨枝間築起懸空之城，崇尚野心、試煉與在極限中證明自我。</p>
+          <p>此刻北方雲海分開，顯露出<b class="text-auroral not-italic font-cinzel text-sm">極光之冠</b>——一座被霜雪與極光籠罩的浮空檔案群島，蘊藏著記錄蒼穹之下所有咒語的天空記憶：原初<b class="text-goldlight not-italic font-cinzel text-sm">源力（Source）</b>。</p>
+        `,
+        note: `<b class="text-rose-200 font-cinzel"><span class="permic-glyph mr-1">𐍐</span> 已收錄於劇情編年史：</b>你已解鎖極光之冠完整的 234 年歷史。`
+      };
+    }
+    return {
+      badge: `<span class="permic-glyph mr-1">𐍐</span> 星界預視 &bull; 未寫之紀元`,
+      title: '穿過分開的雲海',
+      body: `
+        <p>當你透過天球星圖向北凝望，星光向前彎折——跨越了尚未書寫的 <b class="text-rose-200 not-italic font-cinzel text-sm">234 年</b>，映照出遙遠未來的紀元。</p>
+        <p>在雲海之上的赤紅極光下，漂浮著一座水晶群島：<b class="text-auroral not-italic font-cinzel text-sm">極光之冠</b>。其冰晶寶庫迴盪著原初<b class="text-goldlight not-italic font-cinzel text-sm">源力（Source）</b>——銘記星辰之下每一次詠唱的古老天空記憶。</p>
+        <p>三大勢力正朝其天空之橋匯聚：紀律嚴明的<b class="text-sky-300 not-italic font-cinzel text-sm">宇宙學院</b>、順流而行的<b class="text-rose-300 not-italic font-cinzel text-sm">尋路者</b>，以及無畏極限的<b class="text-emerald-300 not-italic font-cinzel text-sm">世界樹枝境</b>。選擇你的旗幟，以你目前已掌握的學派投入戰局。</p>
+      `,
+      note: `<b class="text-rose-200 font-cinzel">✦ 無劇透星界預視：</b>完成第四幕戰役終章即可揭開這三大魔法勢力誕生背後的完整 234 年歷史。`
+    };
+  }
+
+  /* ================= PASS 2: DYNAMIC BOARD PROMPTS, TOASTS & COMBAT LOG TRANSLATORS ================= */
+  const PROMPT_REGEX_ZH = [
+    [/^ᚻ Shiny Gleipnir \(Free Action\): Click any glowing rival locked card to Bind it permanently until the lane is captured:?$/, 'ᚻ 閃耀格萊普尼爾（免費行動）：點擊任意發光的對手鎖定牌將其永久束縛（直到該戰線被奪取）：'],
+    [/^ᛚ Norn's Tears \(Uses Turn\): Step 1 — Click any glowing active lane to Pull 2, or Cancel:?$/, 'ᛚ 諾倫之淚（消耗回合）：步驟 1 — 點擊任意發光戰線拉回 2，或取消：'],
+    [/^ᛚ Norn's Tears: Step 2 — Click (\d+) cards from your Discard Pile above your hand:?$/, 'ᛚ 諾倫之淚：步驟 2 — 從手牌上方的棄牌列點擊選擇 $1 張牌：'],
+    [/^ᛚ Norn's Tears: Play card (\d+) of (\d+) — Click 1 card above your hand to play immediately:?$/, 'ᛚ 諾倫之淚：打出第 $1/$2 張牌 — 點擊手牌上方 1 張牌立即打出：'],
+    [/^ᛚ Norn's Tears \((\d+)\/(\d+)\): Click a glowing lane to cast (.+?):?$/, 'ᛚ 諾倫之淚（$1/$2）：點擊發光戰線施放 $3：'],
+    [/^Ebb and Flow triggered! Click any other glowing lane to redirect \+(\d+) Push:?$/, '潮起潮落觸發！點擊其他發光戰線轉移 +$1 推進：'],
+    [/^ᛈ Bifröst Prism: Click 1 swept card from Lane (\d+) to move to another active lane \(or Skip to discard all\):?$/, 'ᛈ 彩虹橋稜鏡：點擊戰線 $1 被清場的 1 張牌移往他線（或跳過全部棄置）：'],
+    [/^ᛈ Bifröst Prism: Click which glowing active lane to move (.+?) into:?$/, 'ᛈ 彩虹橋稜鏡：點擊發光戰線以移入 $1：'],
+    [/^Binary Star played in Lane (\d+)\. Click which glowing adjacent lane to straddle:?$/, '雙星已打在戰線 $1。點擊發光的相鄰戰線進行橫跨：'],
+    [/^☄ LEONID STORM — Choose 2 cards to Boost with all (\d+) Heat:?$/, '☄ 獅子座流星雨 — 選擇 2 張手牌以全部 $1 點熱能強化：'],
+    [/^☄ Allocate all (\d+) Heat between your two selected cards:?$/, '☄ 將全部 $1 點熱能分配給所選的 2 張牌：'],
+    [/^♫ OPUS ARCANUM — Choose a Melody to activate for 3 turns:?$/, '♫ 秘儀樂章 — 選擇一首旋律立即啟動 3 回合：'],
+    [/^♫ OPUS SOLUM — Choose another card to play immediately:?$/, '♫ 獨奏樂章 — 從手牌選擇另一張牌立即打出：'],
+    [/^♫ OPUS SOLUM — Choose a lane for (.+?):?$/, '♫ 獨奏樂章 — 為 $1 選擇一條戰線：'],
+    [/^Spring Tide: Pull 1 here to throw \+(\d+) Push into a glowing adjacent lane:?$/, '大潮：於此拉回 1，點擊發光相鄰戰線送出 +$1 推進：'],
+    [/^✦ Asterism: Click a glowing adjacent lane to place an Ephemeral Star \(Push 1\):?$/, '✦ 星群：點擊發光的相鄰戰線放置 1 張幻滅星辰（推進 1）：'],
+    [/^☄ Extinction Event captured the lane! Click an adjacent glowing lane to leave an Impact Crater:?$/, '☄ 滅絕事件奪下戰線！點擊相鄰發光戰線留下一個隕石坑：'],
+    [/^Desert Mirage: Click any glowing active lane to secretly place a hidden Mirage \(-2 Push to rival\):?$/, '荒漠蜃景：點擊任意發光戰線秘密設下蜃景（對手下次 -2 推進）：'],
+    [/^Shifting Sands: Click a glowing adjacent lane to swap Epoch Stones with Lane (\d+), or Skip:?$/, '流沙移位：點擊發光相鄰戰線與戰線 $1 互換紀元石（或跳過）：'],
+    [/^Veiled Ambush: Click any other glowing active lane to secretly place a hidden Mirage:?$/, '隱蔽伏擊：點擊另一條發光戰線秘密設下蜃景：'],
+    [/^Caravan Diversion: Click any glowing trapped lane to swap Epoch Stones with Lane (\d+), or Skip:?$/, '商隊誘敵：點擊任一設有地雷或蜃景的發光戰線與戰線 $1 換石（或跳過）：'],
+    [/^☊ Roche Limit: Click 1 glowing rival locked card in Lane (\d+) to shove into an adjacent lane, or Skip:?$/, '☊ 洛希極限：點擊戰線 $1 中 1 張發光的對手鎖定牌推往相鄰戰線（或跳過）：'],
+    [/^☊ Roche Limit: Click which glowing adjacent lane to shove (.+?) into:?$/, '☊ 洛希極限：點擊發光的相鄰戰線以推入 $1：'],
+    [/^☊ Elliptical Slingshot: Click a glowing adjacent lane \(Push 1 \+ 1 per Rival locked card there\):?$/, '☊ 橢圓彈弓：點擊發光的相鄰戰線（推進 1 + 該線每張對手鎖定牌 +1）：'],
+    [/^◉ Beta Wave: Click 1 Hiss, Slag, or Drag in your hand to safely purge it:?$/, '◉ β 射線波：點擊手牌中 1 張雜訊、熔渣或拖曳將其安全焚毀：'],
+    [/^◉ Delta Wave: Click 1 card above your hand to keep \(the other goes to Discard; Signal Tokens do not trigger\):?$/, '◉ δ 射線波：點擊手牌上方 1 張牌保留（另一張棄置；不觸發訊號標記）：'],
+    [/^⚸ Blight of Ares: Click a glowing rival locked card in Lane (\d+) to Poison it \(-?\d+ Push permanently\):?$/, '⚸ 戰神之蝕：點擊戰線 $1 中 1 張發光的對手鎖定牌施加劇毒（永久降低推進）：'],
+    [/^♅ Hyades Charge: Click another glowing active lane to Pull 1 \(toward your Sanctuary\):?$/, '♅ 畢宿衝鋒：點擊另一條發光戰線拉回 1（朝我方聖域）：'],
+    [/^♅ Taurid Slam knocked your lane! Click 1 of your glowing locked cards in Lane (\d+) to send to your Discard Pile:?$/, '♅ 金牛猛撞震撼了你的戰線！點擊戰線 $1 中 1 張我方鎖定牌送入棄牌堆：'],
+    [/^⟁ Summer Triangle: Click 1 of the 3 drawn cards above your hand to play immediately \(the other 2 go to Discard\):?$/, '⟁ 夏季大三角：點擊上方抽出的 3 張牌之一立即打出（其餘 2 張棄置）：'],
+    [/^⟁ Summer Triangle: Click a glowing lane to play (.+?):?$/, '⟁ 夏季大三角：點擊發光戰線以打出 $1：'],
+    [/^≋ Solstice Lagan: Click one of your glowing locked cards in Lane (\d+) to return it to your hand:?$/, '≋ 至點沉貨：點擊戰線 $1 中 1 張我方鎖定牌收回手牌：'],
+    [/^≋ Debris Disk: Click a card from your Discard Pile strip above your hand to retrieve it:?$/, '≋ 碎屑盤：從手牌上方的棄牌列點擊 1 張牌取回手牌：'],
+    [/^ᛉ Meadow Stride: Click which glowing lane \(2 spaces away\) to Push \+1:?$/, 'ᛉ 原野大步：點擊距離 2 格的發光戰線推進 +1：'],
+    [/^𓂍 Odd Delusion: Click an adjacent glowing lane to Push (.+?):?$/, '𓂍 詭異妄想：點擊相鄰發光戰線推進 $1：'],
+    [/^ᛉ Root Anchor: Click a glowing adjacent active lane to Pull 1:?$/, 'ᛉ 樹根錨定：點擊相鄰發光戰線拉回 1：'],
+    [/^❂ Shattered Core: Click 1 card from your Burn Pile above your hand to retrieve into your Hand:?$/, '❂ 碎裂核心：從手牌上方的焚毀列點擊 1 張牌取回手牌：'],
+    [/^Quantum Tunnel: Click glowing Lane (\d+) \(or button\) to Sweep Now \(3\+ cards = Push \+1\), or Keep Locked:?$/, '量子穿隧：點擊發光的戰線 $1（或下方按鈕）立即清場（3+ 張則額外 +1 推進），或保持鎖定：'],
+    [/^Ablate (\d+): Click (\d+) card\(s\) in your hand to discard:?$/, '燒蝕 $1：請從手牌點擊選擇 $2 張牌棄置：'],
+    [/^Discard (\d+) card\(s\) from your hand:?$/, '請從手牌點擊選擇 $1 張牌棄置：']
+  ];
+
+  function translatePrompt(str) {
+    if (currentLang !== 'zh-TW' || !str) return str;
+    const s = String(str).trim();
+    for (let i = 0; i < PROMPT_REGEX_ZH.length; i++) {
+      const [re, rep] = PROMPT_REGEX_ZH[i];
+      if (re.test(s)) return s.replace(re, rep);
+    }
+    return translatePhrase(str);
+  }
+
+  function translateToast(msg) {
+    if (currentLang !== 'zh-TW' || !msg) return msg;
+    let s = String(msg);
+    const rules = [
+      [/^✦ Save imported successfully!$/, '✦ 存檔匯入成功！'],
+      [/^Save code exported & copied to clipboard!$/, '存檔碼已匯出並複製至剪貼簿！'],
+      [/^Invalid save code — please verify you copied the full text\.$/, '存檔碼無效 — 請確認是否複製了完整字串。'],
+      [/^Paste a valid Analemma save code first\.$/, '請先貼上有效的日行跡存檔碼。'],
+      [/^Click again within 3s to abandon this run\.$/, '請於 3 秒內再次點擊以確認放棄本趟旅程。'],
+      [/^Click again within 3s to reset ALL progress\.$/, '請於 3 秒內再次點擊以確認重置所有進度。'],
+      [/^Need (\d+)𑨫 Starlight to unlock (.+)\.$/, '需要 $1𑨫 星光才能解鎖 $2。'],
+      [/^𑨫 Unlocked & equipped (.+) for (\d+)𑨫!$/, '𑨫 已花費 $2𑨫 解鎖並裝備「$1」！'],
+      [/^✦ Equipped Mind Palace: (.+)$/, '✦ 已裝備心靈宮殿：$1'],
+      [/^𑩄 Equipped Starship: (.+)$/, '𑩄 已裝備星艦：$1'],
+      [/^Drafted (.+) \((.+)\)!$/, '已輪抽「$1」（$2）！'],
+      [/^Purged (.+) from your Run Deck\.$/, '已從旅程牌庫永久移除「$1」。'],
+      [/^✦ (.+) added to your Run Deck!$/, '✦「$1」已加入你的旅程牌庫！'],
+      [/^(.+) cannot be played on the turn it was drawn \(Sloth\)\.$/, '「$1」受「懈怠」影響，抽到的當回合無法打出。'],
+      [/^Requires ≥ 3 Heat to cast Extinction Event!$/, '施放「滅絕事件」需要至少 3 點熱能！'],
+      [/^You cannot play in Lane (\d+) two turns in a row \(The Seas\)!$/, '受「深海」規則限制，無法連續兩回合在戰線 $1 出牌！'],
+      [/^Not enough cards in hand to Ablate (\d+)!$/, '手牌數量不足，無法執行燒蝕 $1！']
+    ];
+    for (const [re, rep] of rules) {
+      if (re.test(s)) return s.replace(re, rep);
+    }
+    // General fallback token replacements for unmapped toasts
+    return s
+      .replace(/\bLane (\d+)\b/g, '戰線 $1')
+      .replace(/\bStarlight\b/g, '星光')
+      .replace(/\bRun Deck\b/g, '旅程牌庫')
+      .replace(/\bDiscard Pile\b/g, '棄牌堆')
+      .replace(/\bDraw Pile\b/g, '牌庫')
+      .replace(/\bBurn Pile\b/g, '焚毀堆');
+  }
+
+  function translateLog(entry) {
+    if (currentLang !== 'zh-TW' || !entry) return entry;
+    let s = String(entry);
+    // High-frequency exact/structured combat log patterns
+    const patterns = [
+      [/^Duel begins! (.+?) \((.+?)\) vs (.+?) \((.+?)\)\.?/, '對決開始！$1（$2）對決 $3（$4）。'],
+      [/^Arena: <b>(.+?)<\/b> — (.+)$/, '競技場：<b>$1</b> — $2'],
+      [/^First-Player Handicap: Center Lane (\d+) Epoch Stone shifts (-?\+?\d+) \(toward (You|Rival)\)\.?$/, '先手平衡：中央戰線 $1 紀元石移動 $2（朝向$3）。'],
+      [/^<b>(You|Rival)<\/b> plays <b>(.+?)<\/b> in Lane (\d+)/, '<b>$1</b> 在戰線 $3 打出 <b>$2</b>'],
+      [/^(You|Rival) played <b>(.+?)<\/b> in Lane (\d+)/, '$1 在戰線 $3 打出 <b>$2</b>'],
+      [/^✦ (You|Rival) claimed Lane (\d+)!/, '✦ $1 奪下了戰線 $2！'],
+      [/^<b>(You|Rival)<\/b> swept Lane (\d+)/, '<b>$1</b> 清場了戰線 $2'],
+      [/^(You|Rival) swept Lane (\d+)/, '$1 清場了戰線 $2'],
+      [/^☄ (.+?) Ablates (\d+): \+(\d+) Heat/, '☄ $1 執行燒蝕 $2：+$3 熱能'],
+      [/^♫ (.+?) completed <b>(.+?)<\/b> \((.+?)\) — (.+)!$/, '♫ $1 完成了四音旋律 <b>$2</b>（$3）— $4！'],
+      [/^♫ (.+?) wove 3-note bridge <b>(.+?)<\/b> \((.+?)\) in Lane (\d+) — (.+)!$/, '♫ $1 在戰線 $4 譜出三音過門 <b>$2</b>（$3）— $5！'],
+      [/^𓂍 (.+?)'s Totem of Madness absorbs (\d+) space\(s\) → \+(\d+) Madness/, '𓂍 $1 的瘋狂圖騰吸收 $2 格失地 → +$3 瘋狂'],
+      [/^☊ (.+?)'s Periapsis (orbits|wraps) Lane (\d+) → Lane (\d+) \(Push (\d+)\)/, '☊ $1 的近拱點繞行戰線 $3 → 戰線 $4（推進 $5）'],
+      [/^✛ (.+?)'s Lagrange Point resonates in Lane (\d+) \(\+1 Push\)!/, '✛ $1 的拉格朗日點在戰線 $2 共鳴（+1 推進）！'],
+      [/^𑨛 <b>Duhkha Achieved — (.+?)!<\/b> \(\+35𑨫 bonus armed upon victory\)$/, '𑨛 <b>達成苦諦試煉 — $1！</b>（獲勝時額外 +35𑨫）']
+    ];
+    for (const [re, rep] of patterns) {
+      if (re.test(s)) {
+        s = s.replace(re, rep);
+        break;
+      }
+    }
+    // Lightweight term polish across all combat log entries
+    return s
+      .replace(/toward You/g, '朝向我方')
+      .replace(/toward Rival/g, '朝向對手')
+      .replace(/\bLane (\d+)\b/g, '戰線 $1')
+      .replace(/\bEpoch Stone\b/g, '紀元石')
+      .replace(/\bPush (\d+)\b/g, '推進 $1')
+      .replace(/\bPull (\d+)\b/g, '拉回 $1')
+      .replace(/\bHeat\b/g, '熱能')
+      .replace(/\bBurnout\b/g, '過熱')
+      .replace(/\bMadness\b/g, '瘋狂')
+      .replace(/\bAgitation\b/g, '躁動')
+      .replace(/\bStorm\b/g, '風暴')
+      .replace(/\bFeather\(s\)|Feathers?\b/g, '羽毛')
+      .replace(/\bSweep\b/g, '清場')
+      .replace(/\bDiscard Pile\b/g, '棄牌堆')
+      .replace(/\bBurn Pile\b/g, '焚毀堆')
+      .replace(/\bDraw Pile\b/g, '牌庫')
+      .replace(/\(Free Action\)/g, '（免費行動）')
+      .replace(/\(Unstoppable\)/g, '（勢不可擋）')
+      .replace(/<b>You<\/b>/g, '<b>我方</b>')
+      .replace(/<b>Rival<\/b>/g, '<b>對手</b>')
+      .replace(/\bYour's\b/g, '我方的')
+      .replace(/\bRival's\b/g, '對手的');
+  }
+
+  function localizeStartMapMeta(metaObj) {
+    if (currentLang !== 'zh-TW' || !metaObj) return metaObj;
+    const zhDesc = {
+      apprentice: '在宗師試煉中證明你的實力！逐一征服宇宙學院的八大試煉學派。',
+      freeplay: '帶著你已解鎖的學派進入門檻錦標賽，自訂使魔、遺物與競技場對決。',
+      iris: '輪抽多學派混合牌組，沿著七脈輪曼荼羅螺旋前行並挑戰類星體。',
+      yggdrasil: '攀登隨機生成的世界樹，跨學派輪抽秘術、銘刻符文並討伐四大巔峰巨獸。',
+      celestial: '開啟三包盟友補充包鍛造終極牌組，踏入靜滯囚牢修復宇宙時鐘。',
+      auroral: (typeof apprenticeState !== 'undefined' && apprenticeState.celestialDefeated)
+        ? '和平 234 年後，三大魔法中樞在浮空群島爭奪原初源力。'
+        : '透過天球星圖窺見未來紀元，三大勢力在浮空群島上爭奪原初源力。'
+    };
+    const zhTitle = {
+      apprentice: '☀ 宗師試煉',
+      freeplay: '✦ 自由對戰模式',
+      iris: '𑩄 凝視虹膜',
+      yggdrasil: 'ᛉ 世界樹之境',
+      celestial: '❂ 天界主宰',
+      auroral: '𐍐 極光之冠'
+    };
+    Object.keys(metaObj).forEach(k => {
+      if (zhTitle[k]) metaObj[k].title = zhTitle[k];
+      if (zhDesc[k]) metaObj[k].desc = zhDesc[k];
+      if (metaObj[k].badge) metaObj[k].badge = translatePhrase(metaObj[k].badge);
+      if (metaObj[k].cta) metaObj[k].cta = translatePhrase(metaObj[k].cta);
+    });
+    return metaObj;
+  }
+
+  function localizeStoryChapters(chapters) {
+    if (currentLang !== 'zh-TW' || !Array.isArray(chapters)) return chapters;
+    const map = [
+      { badge: '第一幕 → 第二幕', title: '宇宙時鐘的裂痕', sub: '加冕為宗師；賢者們派遣你前往觀象台。' },
+      { badge: '第二幕 → 第三幕', title: '裂隙彼端的古根', sub: '類星體於曼荼羅核心隕落，顯露出世界樹。' },
+      { badge: '第三幕 → 第四幕', title: '靜滯囚牢在前', sub: '於世界樹冠之巔，天穹碎裂成純白靜滯。' },
+      { badge: '終章尾聲', title: '宇宙時鐘重歸正軌', sub: '天界主宰隕落；你加冕為日行跡君主。' },
+      {
+        badge: (typeof apprenticeState !== 'undefined' && apprenticeState.celestialDefeated) ? '234 年後' : '星界預視',
+        title: (typeof apprenticeState !== 'undefined' && apprenticeState.celestialDefeated) ? '硬幣的翻面' : '穿過分開的雲海',
+        sub: (typeof apprenticeState !== 'undefined' && apprenticeState.celestialDefeated)
+          ? '三大魔法中樞進軍極光之冠，爭奪原初源力。'
+          : '跨越分開的雲海，無劇透窺見 234 年後的紀元。'
+      }
+    ];
+    return chapters.map((ch, idx) => map[idx] ? { ...ch, ...map[idx] } : ch);
+  }
+
+  const storyDomOriginals = new Map();
+  function applyStoryDomTranslations() {
+    Object.keys(ZH_STORY_DOM).forEach(modalId => {
+      const root = document.getElementById(modalId);
+      if (!root) return;
+      const spec = ZH_STORY_DOM[modalId];
+      const badgeEl = root.querySelector('span.rounded-full');
+      const titleEl = root.querySelector('h2');
+      const bodyEl = root.querySelector('.font-cormorant');
+      const keyBase = modalId;
+      if (!storyDomOriginals.has(keyBase)) {
+        storyDomOriginals.set(keyBase, {
+          badge: badgeEl ? badgeEl.innerHTML : null,
+          title: titleEl ? titleEl.innerHTML : null,
+          body: bodyEl ? bodyEl.innerHTML : null,
+          btns: Object.keys(spec.btns || {}).reduce((acc, bid) => {
+            const b = document.getElementById(bid);
+            if (b) acc[bid] = b.innerHTML;
+            return acc;
+          }, {})
+        });
+      }
+      const orig = storyDomOriginals.get(keyBase);
+      if (currentLang === 'zh-TW') {
+        if (badgeEl && spec.badge) badgeEl.innerHTML = spec.badge;
+        if (titleEl && spec.title) titleEl.innerHTML = spec.title;
+        if (bodyEl && spec.body) bodyEl.innerHTML = spec.body;
+        Object.entries(spec.btns || {}).forEach(([bid, html]) => {
+          const b = document.getElementById(bid);
+          if (b) b.innerHTML = html;
+        });
+      } else if (orig) {
+        if (badgeEl && orig.badge !== null) badgeEl.innerHTML = orig.badge;
+        if (titleEl && orig.title !== null) titleEl.innerHTML = orig.title;
+        if (bodyEl && orig.body !== null) bodyEl.innerHTML = orig.body;
+        Object.entries(orig.btns || {}).forEach(([bid, html]) => {
+          const b = document.getElementById(bid);
+          if (b) b.innerHTML = html;
+        });
+      }
+    });
+  }
+
   let currentLang = 'en';
   let enSnapshot = null;
   const domOriginals = new Map();
@@ -828,7 +1481,15 @@
       CADENCE_RECIPES: typeof CADENCE_RECIPES !== 'undefined' ? deepClone(CADENCE_RECIPES) : null,
       YGG_BOSS_META: typeof YGG_BOSS_META !== 'undefined' ? deepClone(YGG_BOSS_META) : null,
       AURORAL_FACTIONS: typeof AURORAL_FACTIONS !== 'undefined' ? deepClone(AURORAL_FACTIONS) : null,
-      AURORAL_LANDMARKS: typeof AURORAL_LANDMARKS !== 'undefined' ? deepClone(AURORAL_LANDMARKS) : null
+      AURORAL_LANDMARKS: typeof AURORAL_LANDMARKS !== 'undefined' ? deepClone(AURORAL_LANDMARKS) : null,
+      SCHOOL_BRIEFINGS: typeof SCHOOL_BRIEFINGS !== 'undefined' ? deepClone(SCHOOL_BRIEFINGS) : null,
+      SCHOOL_ULTIMATE_GUIDES: typeof SCHOOL_ULTIMATE_GUIDES !== 'undefined' ? deepClone(SCHOOL_ULTIMATE_GUIDES) : null,
+      SCHOOL_SIDEBAR_BRIEFINGS: typeof SCHOOL_SIDEBAR_BRIEFINGS !== 'undefined' ? deepClone(SCHOOL_SIDEBAR_BRIEFINGS) : null,
+      FIRST_ENCOUNTER_TIPS: typeof FIRST_ENCOUNTER_TIPS !== 'undefined' ? deepClone(FIRST_ENCOUNTER_TIPS) : null,
+      IRIS_MIND_PALACES: typeof IRIS_MIND_PALACES !== 'undefined' ? deepClone(IRIS_MIND_PALACES) : null,
+      ARCHITECT_STUDY_PALACE: typeof ARCHITECT_STUDY_PALACE !== 'undefined' ? deepClone(ARCHITECT_STUDY_PALACE) : null,
+      IRIS_SHIP_SKINS: typeof IRIS_SHIP_SKINS !== 'undefined' ? deepClone(IRIS_SHIP_SKINS) : null,
+      ARCHITECT_BARGE_SHIP: typeof ARCHITECT_BARGE_SHIP !== 'undefined' ? deepClone(ARCHITECT_BARGE_SHIP) : null
     };
   }
 
@@ -908,6 +1569,30 @@
     }
     if (typeof AURORAL_LANDMARKS !== 'undefined' && enSnapshot.AURORAL_LANDMARKS) {
       Object.keys(enSnapshot.AURORAL_LANDMARKS).forEach(k => { if (AURORAL_LANDMARKS[k]) Object.assign(AURORAL_LANDMARKS[k], enSnapshot.AURORAL_LANDMARKS[k]); });
+    }
+    if (typeof SCHOOL_BRIEFINGS !== 'undefined' && enSnapshot.SCHOOL_BRIEFINGS) {
+      Object.keys(enSnapshot.SCHOOL_BRIEFINGS).forEach(k => { if (SCHOOL_BRIEFINGS[k]) Object.assign(SCHOOL_BRIEFINGS[k], deepClone(enSnapshot.SCHOOL_BRIEFINGS[k])); });
+    }
+    if (typeof SCHOOL_ULTIMATE_GUIDES !== 'undefined' && enSnapshot.SCHOOL_ULTIMATE_GUIDES) {
+      Object.keys(enSnapshot.SCHOOL_ULTIMATE_GUIDES).forEach(k => { if (SCHOOL_ULTIMATE_GUIDES[k]) Object.assign(SCHOOL_ULTIMATE_GUIDES[k], enSnapshot.SCHOOL_ULTIMATE_GUIDES[k]); });
+    }
+    if (typeof SCHOOL_SIDEBAR_BRIEFINGS !== 'undefined' && enSnapshot.SCHOOL_SIDEBAR_BRIEFINGS) {
+      Object.keys(enSnapshot.SCHOOL_SIDEBAR_BRIEFINGS).forEach(k => { if (SCHOOL_SIDEBAR_BRIEFINGS[k]) Object.assign(SCHOOL_SIDEBAR_BRIEFINGS[k], enSnapshot.SCHOOL_SIDEBAR_BRIEFINGS[k]); });
+    }
+    if (typeof FIRST_ENCOUNTER_TIPS !== 'undefined' && enSnapshot.FIRST_ENCOUNTER_TIPS) {
+      Object.keys(enSnapshot.FIRST_ENCOUNTER_TIPS).forEach(k => { if (FIRST_ENCOUNTER_TIPS[k]) Object.assign(FIRST_ENCOUNTER_TIPS[k], enSnapshot.FIRST_ENCOUNTER_TIPS[k]); });
+    }
+    if (typeof IRIS_MIND_PALACES !== 'undefined' && enSnapshot.IRIS_MIND_PALACES) {
+      IRIS_MIND_PALACES.forEach((p, i) => { if (enSnapshot.IRIS_MIND_PALACES[i]) Object.assign(p, enSnapshot.IRIS_MIND_PALACES[i]); });
+    }
+    if (typeof ARCHITECT_STUDY_PALACE !== 'undefined' && enSnapshot.ARCHITECT_STUDY_PALACE) {
+      Object.assign(ARCHITECT_STUDY_PALACE, enSnapshot.ARCHITECT_STUDY_PALACE);
+    }
+    if (typeof IRIS_SHIP_SKINS !== 'undefined' && enSnapshot.IRIS_SHIP_SKINS) {
+      IRIS_SHIP_SKINS.forEach((s, i) => { if (enSnapshot.IRIS_SHIP_SKINS[i]) Object.assign(s, enSnapshot.IRIS_SHIP_SKINS[i]); });
+    }
+    if (typeof ARCHITECT_BARGE_SHIP !== 'undefined' && enSnapshot.ARCHITECT_BARGE_SHIP) {
+      Object.assign(ARCHITECT_BARGE_SHIP, enSnapshot.ARCHITECT_BARGE_SHIP);
     }
   }
 
@@ -998,6 +1683,34 @@
     }
     if (typeof AURORAL_LANDMARKS !== 'undefined') {
       Object.keys(ZH_AURORAL_LANDMARKS).forEach(k => { if (AURORAL_LANDMARKS[k]) Object.assign(AURORAL_LANDMARKS[k], ZH_AURORAL_LANDMARKS[k]); });
+    }
+    if (typeof SCHOOL_BRIEFINGS !== 'undefined') {
+      Object.keys(ZH_SCHOOL_BRIEFINGS).forEach(k => {
+        if (!SCHOOL_BRIEFINGS[k]) return;
+        SCHOOL_BRIEFINGS[k].identity = ZH_SCHOOL_BRIEFINGS[k].identity;
+        SCHOOL_BRIEFINGS[k].tips = [...ZH_SCHOOL_BRIEFINGS[k].tips];
+      });
+    }
+    if (typeof SCHOOL_ULTIMATE_GUIDES !== 'undefined') {
+      Object.keys(ZH_ULTIMATE_GUIDES).forEach(k => { if (SCHOOL_ULTIMATE_GUIDES[k]) Object.assign(SCHOOL_ULTIMATE_GUIDES[k], ZH_ULTIMATE_GUIDES[k]); });
+    }
+    if (typeof SCHOOL_SIDEBAR_BRIEFINGS !== 'undefined') {
+      Object.keys(ZH_SIDEBAR_BRIEFINGS).forEach(k => { if (SCHOOL_SIDEBAR_BRIEFINGS[k]) Object.assign(SCHOOL_SIDEBAR_BRIEFINGS[k], ZH_SIDEBAR_BRIEFINGS[k]); });
+    }
+    if (typeof FIRST_ENCOUNTER_TIPS !== 'undefined') {
+      Object.keys(ZH_FIRST_ENCOUNTER_TIPS).forEach(k => { if (FIRST_ENCOUNTER_TIPS[k]) Object.assign(FIRST_ENCOUNTER_TIPS[k], ZH_FIRST_ENCOUNTER_TIPS[k]); });
+    }
+    if (typeof IRIS_MIND_PALACES !== 'undefined') {
+      IRIS_MIND_PALACES.forEach(p => { if (ZH_MIND_PALACES[p.id]) Object.assign(p, ZH_MIND_PALACES[p.id]); });
+    }
+    if (typeof ARCHITECT_STUDY_PALACE !== 'undefined' && ZH_MIND_PALACES.mp_architects_study) {
+      Object.assign(ARCHITECT_STUDY_PALACE, ZH_MIND_PALACES.mp_architects_study);
+    }
+    if (typeof IRIS_SHIP_SKINS !== 'undefined') {
+      IRIS_SHIP_SKINS.forEach(s => { if (ZH_SHIP_SKINS[s.id]) Object.assign(s, ZH_SHIP_SKINS[s.id]); });
+    }
+    if (typeof ARCHITECT_BARGE_SHIP !== 'undefined' && ZH_SHIP_SKINS.architects_barge) {
+      Object.assign(ARCHITECT_BARGE_SHIP, ZH_SHIP_SKINS.architects_barge);
     }
   }
 
@@ -1142,6 +1855,7 @@
         });
       }
 
+      applyStoryDomTranslations();
       const startBtn = document.getElementById('btn-start-lang');
       if (startBtn) {
         startBtn.textContent = currentLang === 'zh-TW' ? '🌐 English' : '🌐 繁體中文';
@@ -1233,6 +1947,14 @@
       return { name: fallbackName, text: fallbackText };
     },
     applyDom: applyDomTranslations,
-    syncActiveGameCards
+    syncActiveGameCards,
+    translatePrompt,
+    translateToast,
+    translateLog,
+    localizeStartMapMeta,
+    localizeStoryChapters,
+    getKoans: () => (currentLang === 'zh-TW' ? [...ZH_KOANS] : null),
+    getFieldGuide: (mode) => (currentLang === 'zh-TW' && ZH_FIELD_GUIDES[mode] ? ZH_FIELD_GUIDES[mode] : null),
+    getAuroralInterlude: (isChronicle) => (currentLang === 'zh-TW' ? getAuroralInterludeZh(isChronicle) : null)
   };
 })();
