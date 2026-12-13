@@ -45,7 +45,8 @@
       textSize: 'standard',
       colorblindMode: false,
       verboseCardText: false,
-      aiDifficulty: 'medium'
+      aiDifficulty: 'medium',
+      language: 'en'
     };
     function applyAccessibilityOptions() {
       document.body.classList.toggle('basic-mode-active', Boolean(gameOptions.basicMode));
@@ -77,6 +78,9 @@
             gameOptions.verboseCardText = Boolean(parsed.verboseCardText);
             if (['easy', 'medium', 'hard'].includes(parsed.aiDifficulty)) {
               gameOptions.aiDifficulty = parsed.aiDifficulty;
+            }
+            if (parsed.language === 'en' || parsed.language === 'zh-TW') {
+              gameOptions.language = parsed.language;
             }
           }
         } else {
@@ -367,18 +371,20 @@
         { id: 'bm_push3', name: 'Push 3', basePush: 3, copies: 2 }
       ];
       for (const b of basics) {
+        const bText = `Basic Move. Push the Epoch Stone ${b.basePush} space${b.basePush > 1 ? 's' : ''} toward your opponent.`;
+        const bLoc = window.I18N ? window.I18N.basicCard(b.id, b.name, bText) : { name: b.name, text: bText };
         for (let i = 0; i < b.copies; i++) {
           deck.push({
             uid: nextUid(),
             id: b.id,
-            name: b.name,
+            name: bLoc.name,
             tier: 'Basic',
             isTrick: false,
             schoolId,
             basePush: b.basePush,
             sweepWeight: 1,
             nimbusX: 1,
-            text: `Basic Move. Push the Epoch Stone ${b.basePush} space${b.basePush > 1 ? 's' : ''} toward your opponent.`
+            text: bLoc.text
           });
         }
       }
@@ -3107,6 +3113,9 @@
     let optionsResetTimer = null;
 
     function syncOptionsModalUI() {
+      document.querySelectorAll('#opt-lang-group [data-opt-lang]').forEach(btn => {
+        btn.classList.toggle('opt-active', (gameOptions.language || 'en') === btn.dataset.optLang);
+      });
       document.querySelectorAll('#opt-difficulty-group [data-opt-difficulty]').forEach(btn => {
         btn.classList.toggle('opt-active', (gameOptions.aiDifficulty || 'medium') === btn.dataset.optDifficulty);
       });
@@ -3153,7 +3162,7 @@
 
     function exportSaveToString() {
       const payload = {
-        v: '1.9.13',
+        v: '1.9.14',
         apprentice: apprenticeState,
         runs: {
           yggRun: (yggRun && !yggRun.isTutorialPreview) ? yggRun : null,
@@ -3201,6 +3210,10 @@
           gameOptions.verboseCardText = Boolean(parsed.options.verboseCardText);
           if (['easy', 'medium', 'hard'].includes(parsed.options.aiDifficulty)) {
             gameOptions.aiDifficulty = parsed.options.aiDifficulty;
+          }
+          if (parsed.options.language === 'en' || parsed.options.language === 'zh-TW') {
+            gameOptions.language = parsed.options.language;
+            if (window.I18N) window.I18N.setLang(gameOptions.language, false);
           }
           wideModeEnabled = gameOptions.wideDefault;
           saveGameOptions();
@@ -6064,18 +6077,20 @@
         { id: 'bm_push3', name: 'Push 3', basePush: 3, copies: 2 }
       ];
       for (const b of basics) {
+        const bText = `Basic Move. Push the Epoch Stone ${b.basePush} space${b.basePush > 1 ? 's' : ''} toward your opponent.`;
+        const bLoc = window.I18N ? window.I18N.basicCard(b.id, b.name, bText) : { name: b.name, text: bText };
         for (let i = 0; i < b.copies; i++) {
           deck.push({
             uid: nextUid(),
             id: b.id,
-            name: b.name,
+            name: bLoc.name,
             tier: 'Basic',
             isTrick: false,
             schoolId: anchorSchoolId,
             basePush: b.basePush,
             sweepWeight: 1,
             nimbusX: 1,
-            text: `Basic Move. Push the Epoch Stone ${b.basePush} space${b.basePush > 1 ? 's' : ''} toward your opponent.`
+            text: bLoc.text
           });
         }
       }
@@ -18897,6 +18912,9 @@
       applyAccessibilityOptions();
       syncAudioToggleBtn();
       loadActiveRuns();
+      if (window.I18N && gameOptions.language === 'zh-TW') {
+        window.I18N.setLang('zh-TW', false);
+      }
       playInitialOpeningTransition();
 
       // Global sticky-tooltip safety guards
@@ -19295,6 +19313,22 @@
       document.getElementById('btn-act4-start-screen').addEventListener('click', openStartScreen);
       document.getElementById('btn-start-story-chronicle').addEventListener('click', openStoryChronicleModal);
       document.getElementById('btn-story-chronicle-close').addEventListener('click', () => document.getElementById('story-chronicle-modal').classList.add('hidden'));
+      const startLangBtn = document.getElementById('btn-start-lang');
+      if (startLangBtn) {
+        startLangBtn.addEventListener('click', () => {
+          if (!window.I18N) return;
+          const next = window.I18N.isZh() ? 'en' : 'zh-TW';
+          window.I18N.setLang(next, true);
+          syncOptionsModalUI();
+        });
+      }
+      document.querySelectorAll('#opt-lang-group [data-opt-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!window.I18N) return;
+          window.I18N.setLang(btn.dataset.optLang, true);
+          syncOptionsModalUI();
+        });
+      });
       document.getElementById('btn-start-options').addEventListener('click', openOptionsModal);
       document.getElementById('btn-options-close').addEventListener('click', () => document.getElementById('options-modal').classList.add('hidden'));
       document.querySelectorAll('#opt-difficulty-group [data-opt-difficulty]').forEach(btn => {

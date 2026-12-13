@@ -4,21 +4,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ANALEMMA v1.9.13 - The Magick Duel</title>
+<title>ANALEMMA v1.9.14 - The Magick Duel</title>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Old+Permic&amp;family=Noto+Sans+Soyombo&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Old+Permic&amp;family=Noto+Sans+Soyombo&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet"/>
 <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            cinzel: ['Cinzel', 'Noto Sans Soyombo', 'serif'],
-            cormorant: ['Cormorant Garamond', 'Noto Sans Soyombo', 'serif'],
-            sans: ['Inter', 'Noto Sans Soyombo', 'sans-serif'],
+            cinzel: ['Cinzel', 'Noto Serif TC', 'Noto Sans Soyombo', 'serif'],
+            cormorant: ['Cormorant Garamond', 'Noto Serif TC', 'Noto Sans Soyombo', 'serif'],
+            sans: ['Inter', 'Noto Sans TC', 'Noto Sans Soyombo', 'sans-serif'],
             soyombo: ['Noto Sans Soyombo', 'sans-serif'],
             permic: ['Noto Sans Old Permic', 'serif'],
           },
@@ -1106,9 +1106,12 @@ SELECT A STAR &rarr;
 
 <!-- FOOTER CONTROLS -->
 <div class="flex items-center justify-center gap-3 flex-wrap text-[10px] font-mono text-parchment/50 tracking-[0.22em] shrink-0">
-<span>ANALEMMA &bull; VERSION 1.9.13</span>
+<span>ANALEMMA &bull; VERSION 1.9.14</span>
 <button class="hidden px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/45 text-goldlight/90 hover:bg-gold/20 hover:border-gold font-cinzel tracking-wider text-[10px] transition" id="btn-start-story-chronicle" type="button">
           ✦ Story Chronicle
+        </button>
+<button class="px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/45 text-goldlight/90 hover:bg-gold/20 hover:border-gold font-cinzel tracking-wider text-[10px] transition" id="btn-start-lang" type="button" title="Switch Language / 切換語言">
+          🌐 繁體中文
         </button>
 <button class="px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/45 text-goldlight/90 hover:bg-gold/20 hover:border-gold font-cinzel tracking-wider text-[10px] transition" id="btn-start-options" type="button">
           ⚙ Options
@@ -2103,6 +2106,18 @@ SELECT A STAR &rarr;
 <!-- GAMEPLAY & LAYOUT DEFAULTS -->
 <div class="space-y-3">
 <div class="text-[10px] font-cinzel font-bold text-gold uppercase tracking-widest">Pacing &amp; Layout Defaults</div>
+
+<!-- Language / 語言 -->
+<div class="bg-obsidian/75 border border-gold/25 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+<div>
+<div class="font-cinzel font-bold text-xs text-parchment">Language / 語言</div>
+<div class="text-[11px] text-parchment/65 font-sans">Switch between English and Traditional Chinese (繁體中文).</div>
+</div>
+<div class="flex items-center gap-1.5" id="opt-lang-group">
+<button class="opt-pill px-3 py-1 rounded-lg text-[11px] font-cinzel border transition" data-opt-lang="en" type="button">English</button>
+<button class="opt-pill px-3 py-1 rounded-lg text-[11px] font-cinzel border transition" data-opt-lang="zh-TW" type="button">繁體中文</button>
+</div>
+</div>
 
 <!-- Rival AI Difficulty -->
 <div class="bg-obsidian/75 border border-gold/25 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
@@ -3799,6 +3814,7 @@ SELECT A STAR &rarr;
 <!-- HIDDEN BOTTOM-CENTER DEBUG UNLOCKER RUNE (ᛉ) -->
 <span class="fixed bottom-1 left-1/2 -translate-x-1/2 z-[60] text-[13px] font-serif text-parchment/15 hover:text-parchment/45 cursor-pointer select-none px-2 py-0.5 transition" id="secret-unlock-rune" title="">ᛉ</span>
 <script src="data.js"></script>
+<script src="lang-zh-tw.js"></script>
 <script src="school-meters.js"></script>
 <script src="engine.js"></script>
 <script src="canvas-art.js"></script>
